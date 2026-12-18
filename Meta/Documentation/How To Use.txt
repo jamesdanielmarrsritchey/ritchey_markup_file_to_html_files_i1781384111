@@ -1,0 +1,91 @@
+# How To Use
+
+## Requirements
+
+The main converter targets PHP 8.4 on Debian 13. No Composer packages, web browser, PDF utilities, or third-party PHP libraries are required. Standard PHP image inspection functions are used. SVG image recognition additionally uses PHP Fileinfo (available with the usual Debian PHP installation). To install PHP CLI on Debian 13:
+(
+sudo apt install php-cli
+)
+
+## Import the function
+
+Include /Source/function.php from the project directory. Importing it has no side effects.
+(
+require_once '/path/to/project/Source/function.php';
+$result = fun_91ac38e2_markup_file_to_html_files('/path/to/Markup.txt', '/path/to/Output');
+)
+
+PARAMETERS:
+- source_file (required, file): UTF-8 Ritchey Markup Language v5 text file.
+- destination_folder (required, folder): Destination directory. It may already exist; otherwise its parent must exist so the converter can create it.
+- css_file (optional, file): Path to a self-contained UTF-8 CSS file. NULL or an empty string means no stylesheet.
+- overwrite (optional, boolean): FALSE by default. TRUE permits replacement of colliding output files only.
+- display_output (optional, boolean): TRUE by default. FALSE suppresses success messages.
+- display_errors (optional, boolean): TRUE by default. FALSE suppresses error messages.
+
+The return value is TRUE on success or FALSE on failure. Markup errors normally include the one-based source line number. The function is declared using Ritchey PHP Function Parameter Declaration Format v2 for use with compatible PHP CLI interfaces. The CLI interface is not bundled with this project.
+
+## Run the demonstration
+
+From the project root:
+(
+php Demo/application.php
+)
+
+The supplied Demo/application.php uses the minimal theme and Example Document 1. Demo/create_pdf.php uses the ebook theme and Example Document 2. Both demonstration scripts also invoke the independent PDF resource, as configured by the author. They are preserved unchanged for testing. Their HTML output directories are within the corresponding /Temporary/Example Document N folders. Before rerunning, use a new or manually emptied output folder, or explicitly enable overwrite where appropriate.
+
+## Themes
+
+By default no CSS is copied or linked. Specify one of the following files in the css_file parameter to use a supplied theme:
+- /Source/Assets/minimal-theme-v1.css
+- /Source/Assets/ebook-theme-v1.css
+- /Source/Assets/cv-resume-portfolio-theme-v1.css
+
+The existing theme filenames are retained, but their CSS has been adapted for semantic HTML, lists, tables, images, and printed page flow. Custom CSS can also be used. The file is copied byte-for-byte to assets/theme.css, and each generated HTML page links to it. Relative URLs in custom CSS are not rewritten and additional CSS resources are not automatically collected. Use a self-contained stylesheet or arrange those assets yourself. CSS is trusted input.
+
+### Full-page ebook images
+
+Put a standalone image on its own RML page, for example:
+(
+# Book Title
+--
+(IMAGE: ./cover.jpg)
+--
+## Introduction
+)
+
+A page consisting of exactly one standalone image, ignoring blank lines and comments, receives the page_image_only class. The ebook theme removes its page_inner padding and print margins and fits the image inside the viewport or printed page without stretching or cropping it. Images with different aspect ratios may have whitespace along two edges. The print height is one CSS pixel below the full viewport height to avoid rounding-related blank pages. For a cropped edge-to-edge image, change object-fit: contain to object-fit: cover in the ebook cover rule of a custom stylesheet. Ordinary pages and inline images do not receive this special layout. The ebook theme separately preserves the historical first-page exception (zero padding and hidden blank-line breaks), but no longer hides the title heading. The other themes and unstyled HTML do not automatically use the full-page layout.
+
+### HTML structure and theme customization
+
+Each HTML file contains content_section_1, its metadata div, content_section_1_content and holder_1, in accordance with Ritchey HTML Formatting Scheme v1. Inside the holder, page_N_outter, page_N_inner, page_N_meta and page_N_content are individually addressable. N is the source document's page number. A theme can target #page_2_inner to customize only the second page. Headings, lists, tables, blocks, images, styled text and links have outer/inner/content hooks and type-specific numbered IDs (e.g., h2_1_content, image_2_outter). The historical spelling outter is intentional. Standalone images use div wrappers; inline images use spans to remain valid in paragraphs and other inline contexts. A block with an explicit RML ID also has a data-rml-id attribute on its outer wrapper. Special comments expose data-comment. IDs for elements are allocated across the source document; split styled blocks receive distinct instance IDs for each rendered fragment. No inline CSS is generated. Content-based data-uuid attributes are available in v3.3; see the separate Content UUIDs.txt guide for exact hashing rules and examples. Legacy v3 checksum selectors are not compatible.
+
+## Markup processing
+
+The supplied RML v5 specification defines the language. This implementation recognizes headings, paragraphs, inline styles, links, tabs, images, comments, page breaks, horizontal rules, blockquotes, blockmessages, blockstyleds, item labels, label-value sets, list labels, flat lists, dot lists, numbered lists, tags, tables, and special comments.
+
+The following implementation rules resolve ambiguities in the specification:
+- A selector must have exactly one space before its associated comment. The specification's missing-space example is deliberately rejected.
+- Style comments use the exact STYLE: label and Bold, Italic, Underline (or Underlined), and Strikethrough. Multiple styles are separated with a comma and one space. Extra formatting properties are rejected. Nested selectors are not supported.
+- Links support HTTP, HTTPS, mailto, tel, and explicit relative, root-relative, or fragment references. Protocol-relative URLs and unsafe schemes are rejected. Ordinary braces and parentheses that do not form recognizable markup remain literal text.
+- Image comments must use IMAGE: followed by a relative filesystem path. Both ./ and other relative paths (including ../) are resolved from the input file's parent, not the working directory. Absolute paths, Windows paths, and URLs are errors. Use trusted source files: relative paths can intentionally refer outside the input folder.
+- Common browser raster images (JPEG, PNG, GIF, WebP, BMP, AVIF, ICO) and MIME-recognized SVG are accepted if the PHP image inspection facilities support them. Raster image headers are inspected, not fully decoded. SVG is used as an img resource, not embedded as markup.
+- Local image bytes are copied into the lowercase assets folder. Filenames are SHA-256-based to prevent name collisions and deduplicate identical files. The original basename is used as alternative text. No remote images are downloaded.
+- A line containing exactly two dashes creates a new HTML file. Files are numbered 1.html, 2.html, and so on, including empty pages. Inside a literal block a page-break line is not processed. Inside a blockstyled it creates a new page and the styled wrapper is closed and reopened correctly.
+- Block IDs must be unique across the document and match at opening and closing. The optional CRC32 recommendation does not require the ID to equal the checksum. The contents of blockquotes and blockmessages are escaped and remain literal, including apparent markup and other block markers.
+- The first list item has no leading spaces. A greater indentation begins a nested list; dedents must match an existing level. A different list type at the same indentation begins a separate list. Numbered entries preserve their explicit number. Lists and styled blocks have a 100-level nesting safety limit.
+- Adjacent table rows must have equal column counts. Empty table cells are permitted; flat-list items must not be empty. Table headers begin with a hash immediately followed by their text.
+- Every nonblank unclassified source line becomes a paragraph. Empty source lines generate visible br elements, preserving explicit blank-line spacing. A terminal newline ends the last line and does not add a blank line. The ebook title and image-only page rules can suppress these breaks. The output uses semantic HTML with named classes and numbered IDs; the old generated UUID format is not a compatibility requirement. Normal browser whitespace handling applies with no CSS. Literal blocks use preformatted text.
+- A UTF-8 BOM and LF, CRLF, or CR line endings are accepted. Invalid UTF-8 and inappropriate control characters are rejected.
+
+## Output safety
+
+The complete document is parsed before the destination is touched. Generated HTML is checked for matching tags, basic list/table nesting, asset references, and matching content/parent UUID attributes. Files are written to a private staging directory and checked by byte count and checksum before publication. The writer rejects symlink destinations and colliding files unless overwrite is explicitly enabled. It retains backups until all output files have been installed and attempts rollback on ordinary errors. It is not a database transaction and cannot guarantee rollback after abrupt termination, filesystem failure, or concurrent external modification. Use a local filesystem supporting hard links, and do not run concurrent conversions to the same destination.
+
+Existing unrelated files are never deleted. If a previous run produced more pages than a later run, the extra numbered files remain even with overwrite enabled. Existing unused assets also remain. Use a new or manually emptied output folder for each new document, particularly before using the PDF tool.
+
+The destination may be created after successful validation, but its parent must exist. The converter will not replace the source text, referenced image or stylesheet at its original path. It processes documents in memory; very large documents and images are limited by available PHP memory.
+
+## PDF conversion
+
+See /Resources/Scripts/HTML Files To PDF/How To Use.txt. The extra PDF utility is independent of this converter and does not run as part of it.

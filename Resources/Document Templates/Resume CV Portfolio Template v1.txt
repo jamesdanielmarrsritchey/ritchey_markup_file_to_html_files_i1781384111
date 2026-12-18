@@ -45,7 +45,7 @@ This is a summary statement.
 
 ### Skills
 
-| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill
+| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill |
 
 ## Links
 
@@ -218,7 +218,7 @@ DETAILS:
  - $accomplishment
 
 [
-{Unemployed} (Bold)
+{Unemployed} (STYLE: Bold)
 $city, $province, $country
 $start_date - $end_date
 
@@ -334,7 +334,7 @@ This is a summary statement.
 
 ### Skills
 
-| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill
+| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill |
 
 ## Links
 
@@ -602,7 +602,7 @@ DETAILS:
  - $accomplishment
 
 [
-{Unemployed} (Bold)
+{Unemployed} (STYLE: Bold)
 $city, $province, $country
 $start_date - $end_date
 
@@ -710,19 +710,19 @@ This is a summary statement.
 
 ### Skills
 
-| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill
+| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill |
 
 ## Links
 
-DEVIANTART: &#x1F517; {https://deviantart.com/}(https://deviantart.com/) (Short URL: https://s/1)
-GITHUB: &#x1F517; {https://github.com/}(https://github.com/) (Short URL: https://s/2)
+DEVIANTART: &#x1F517; {https://deviantart.com/} (https://deviantart.com/) (Short URL: https://s/1)
+GITHUB: &#x1F517; {https://github.com/} (https://github.com/) (Short URL: https://s/2)
  
 ## Projects
 
 #### $artwork_title
 $start_date - $completion_date
  
-(image_1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 
 DETAILS:
 - Work Type: Painting
@@ -731,7 +731,7 @@ DETAILS:
 #### $program_name
 $start_date - $completion_date
 
-(image_1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 
 DETAILS:
 - Work Type: Android App
@@ -741,7 +741,7 @@ DETAILS:
 $organization
 $start_date - $end_date
 
-(image_2.png)
+(IMAGE: Business Woman - Square v1.jpg)
 Description of work project.
 
 DETAILS:

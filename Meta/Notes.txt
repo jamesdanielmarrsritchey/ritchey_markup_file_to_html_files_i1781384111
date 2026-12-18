@@ -1,6 +1,5 @@
 # Notes
 
-Some useful bits of information about the project.
+This is a Working Draft. Review the code before relying on it for important documents. See /Meta/Documentation/How To Use.txt.
 
-List:
-- 
+While this function does not support conversion to PDF, a function for converting the HTML files to PDF is included in /Resources, though it relies on external applications to complete this process.

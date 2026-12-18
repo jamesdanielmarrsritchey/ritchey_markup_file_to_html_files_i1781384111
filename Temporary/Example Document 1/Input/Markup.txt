@@ -4,7 +4,7 @@ This is a paragraph. This is a paragraph. This is a paragraph. This is a paragra
 
 ## Heading 2
 
-(image_1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 
 Below is a comment.
 // This is a comment.
@@ -28,7 +28,7 @@ Below is a block that can be styled.
 [
 This is some text.
 
-However {it contains italicized text} (Italic), unlike blockmessages, or blockquotes.
+However {it contains italicized text} (STYLE: Italic), unlike blockmessages, or blockquotes.
 ]
 
 ### Heading 3
@@ -64,22 +64,22 @@ TAGS:
 
 This is some text with a special comment (PREFERRED) in it. This is an additional example (EXPIRED).
 
-(Business Woman - Square v1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 --
-(Business Woman - Square v1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 --
-(Business Woman - Square v1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 --
-(Business Woman - Square v1.jpg)
+(IMAGE: Business Woman - Square v1.jpg)
 
 ###### Heading 6
 
-More text goes here. This {next part} (https://example.com/1) is also a hyperlink. As is {this part }(https://example.com/2) too. {This text however is bold} (Bold). {This text is in italics} (Italic). Lastly, {this is some text that is underlined} (Underline). Also, {text can be striked through} (Strikethrough).
+More text goes here. This {next part} (https://example.com/1) is also a hyperlink. As is {this part } (https://example.com/2) too. {This text however is bold} (STYLE: Bold). {This text is in italics} (STYLE: Italic). Lastly, {this is some text that is underlined} (STYLE: Underline). Also, {text can be striked through} (STYLE: Strikethrough).
 --
 # Test Heading 1
 
 FLAT LIST:
-| Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4 Item 1 | Item 2 | Item 3 | Item 4
+| Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 | Item 1 | Item 2 | Item 3 | Item 4 |
 
 ## Heading 2 B
 

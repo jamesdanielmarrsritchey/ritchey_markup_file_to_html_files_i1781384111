@@ -2,8 +2,8 @@
 
 Name: Ritchey Markup File To HTML Files
 Implementation: 1781384111
-Version: 3
-Release Type: Stable
-Long Identifier: Ritchey Markup File To HTML Files i1781384111 v3
-Short Identifier: RMFTHFi1781384111v3
+Version: 3.3
+Release Type: Working Draft (WD)
+Long Identifier: Ritchey Markup File To HTML Files i1781384111 v3.3
+Short Identifier: RMFTHFi1781384111v3.3
 Author: James Daniel Marrs Ritchey

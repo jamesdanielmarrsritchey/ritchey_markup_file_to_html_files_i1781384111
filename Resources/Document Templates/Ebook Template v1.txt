@@ -1,6 +1,6 @@
 # Book Title
-
-(Business Woman - Cover v1.jpg)
+--
+(IMAGE: Business Woman - Cover v1.jpg)
 --
 ## Meta
 --
@@ -11,7 +11,7 @@ Version 0.1 (DRAFT VERSION)
 January 1, 2026
 
 [
-This is an internal draft version for use by the authors, and their affiliates. Internal drafts are {NOT} (Bold) ready for public viewing.
+This is an internal draft version for use by the authors, and their affiliates. Internal drafts are {NOT} (STYLE: Bold) ready for public viewing.
 ]
 
 ### About the Author
@@ -39,7 +39,7 @@ This is some text. This is some text. This is some text. This is some text. This
 
 This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text.
 
-(Business Woman - Square v1.jpg) 
+(IMAGE: Business Woman - Square v1.jpg) 
 
 This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text. This is some text.
 

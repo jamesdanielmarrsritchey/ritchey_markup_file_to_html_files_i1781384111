@@ -2,7 +2,7 @@
 --
 ## Contact Information
 
-| First L. | 0 (000) 000-0000 | firstl@domain
+First L. | 0 (000) 000-0000 | firstl@domain
  
 ## Summary & Objective
 
@@ -10,7 +10,7 @@ This is a summary, and objective statement.
 
 ### Skills
 
-| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill
+| $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill | $skill |
 
 ## Links
 
